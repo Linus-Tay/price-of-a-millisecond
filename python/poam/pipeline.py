@@ -53,24 +53,17 @@ def analyse(skip_bench: bool = False) -> dict:
     # Chart 4: AWS setups.
     setups = aws.load()
     fast_rival = market.with_faster_rival(opps, CO_LOCATED_DIVISOR)
-    d4 = np.unique(np.round(np.logspace(3.5, 8.3, 400)).astype(np.int64))
-    sd = np.array([s.delay_ns for s in setups], dtype=np.int64)
+    sd = np.array([s.race_delay_ns for s in setups], dtype=np.int64)
     day_slow, day_fast = profit_curve_numpy(opps, sd), profit_curve_numpy(fast_rival, sd)
     month = aws.monthly_profit_usd
-    charts.aws_cost_vs_profit(
-        d4,
-        month(profit_curve_numpy(opps, d4)),
-        month(profit_curve_numpy(fast_rival, d4)),
-        setups,
-        month(day_slow),
-        month(day_fast),
-        out / "chart4_aws_cost_vs_profit.png",
-    )
+    best_month = month(profit_curve_numpy(opps, np.array([0]))[0])
+    charts.aws_cost_vs_profit(setups, month(day_slow), month(day_fast), best_month, out / "chart4_aws_cost_vs_profit.png")
     setup_rows = [
         {
             "setup": s.name,
             "instance": s.instance_type,
             "one_way_ms": s.one_way_ms,
+            "race_delay_ms": s.race_delay_ms,
             "usd_per_month": round(s.usd_per_month, 2),
             "profit_per_month_rival_1ms": round(float(month(a)), 2),
             "profit_per_month_rival_10us": round(float(month(b)), 2),
@@ -97,6 +90,7 @@ def analyse(skip_bench: bool = False) -> dict:
             "worth_taking": int(worth.sum()),
             "avg_edge_usd": total_edge / worth.sum() / 100,
             "best_day_usd": total_edge / 100,
+            "best_month_usd": aws.monthly_profit_usd(total_edge),
             "input_sha256": json.loads(C.OPPS_STEM.with_suffix(".json").read_text())["sha256"],
         },
         "chart1": {

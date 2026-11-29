@@ -25,7 +25,7 @@ make all
 That installs the Python packages, builds Rust, runs every test (Python and Rust),
 regenerates the seeded market, checks that Rust and Python give byte-identical
 answers, benchmarks them, and redraws the four charts into `results/`. It takes
-about 30 seconds after the first Rust build.
+under a minute after the first Rust build.
 
 Other targets: `make test`, `make charts`, `make clean`.
 
@@ -61,10 +61,11 @@ Other targets: `make test`, `make charts`, `make clean`.
   write and read, so it is the version everything is checked against. Rust gets
   only the loop that runs 19.5 million times, which is where compiled speed shows.
   The price is a second build system and a file-based hand-off between the two.
-- **A plain loop and a clever one.** The readable loop is the reference; the NumPy
-  version uses a different algorithm and is tested to give identical answers on
-  random inputs. The clever version is faster but harder to check by eye, which is
-  why both exist.
+- **A simple loop and a smarter algorithm, in both languages.** The readable loop
+  is the reference. The sorted version is hundreds of times faster but harder to
+  check by eye, so it is tested against the loop on random inputs (Hypothesis in
+  Python, a scrambled-input test in Rust) and every run checks all four outputs
+  share one SHA-256.
 - **A toy on purpose.** One asset, one rival, no queues. Small enough to explain in
   two minutes and to check against a formula. The limits are spelled out at the end
   of the article.

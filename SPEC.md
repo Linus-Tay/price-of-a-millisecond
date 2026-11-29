@@ -27,9 +27,9 @@ plain-English version is [docs/ARTICLE.md](docs/ARTICLE.md).
 | `SEED` | 20261129 | Seed for the generator |
 | `TRADING_DAY_S` | 23,400 | One trading day, 6.5 hours |
 | `S0_CENTS` | 10,000 | Starting price, $100.00 |
-| `SIGMA_ANNUAL` | 0.30 | Size of the small wiggles (30% a year) |
+| `SIGMA_ANNUAL` | 0.20 | Size of the small wiggles (20% a year) |
 | `JUMPS_PER_S` | 1.0 | Average number of jumps per second |
-| `JUMP_SIGMA` | 0.0005 | Typical jump size, 0.05% (about 5 cents at $100) |
+| `JUMP_SIGMA` | 0.00015 | Typical jump size, 0.015% (about 1.5 cents at $100); jumps add about 36% a year of movement |
 | `HALF_SPREAD_CENTS` | 1 | Slow venue quotes 1 cent either side of its price |
 | `SHARES` | 100 | Shares per trade |
 | `FEE_CENTS` | 30 | Fee per trade (0.3 cents a share) |
@@ -75,8 +75,10 @@ Readers check the hash before using the file.
                 edge_cents > 0  and  L < rival_ns  and  L < stale_ns
 
 `profit_curve(opportunities, delays)` returns one `i64` profit in cents per delay.
-Python and Rust must return byte-identical arrays for the same inputs; the check
-compares SHA-256 hashes of the output.
+Two algorithms exist in each language: the simple loop above, and a sorted version
+(sort the worthwhile races by `min(rival_ns, stale_ns)`, keep suffix sums, answer
+each delay with a binary search). All four must return byte-identical arrays for
+the same inputs; the check compares SHA-256 hashes of the output.
 
 ## 6. Closed-form check
 
@@ -86,6 +88,14 @@ With R lognormal and D exponential and independent, the chance we win a race is
 
 and the expected profit for a day is `P(win | L)` times the total edge of the
 profitable jumps. Chart 1 draws this curve over the simulated points.
+
+## 6a. AWS setups (chart 4)
+
+`research/aws_setups.csv` gives a one-way network delay per setup. Our race delay is
+a round trip (the jump's news reaches us, then our order reaches the venue), so
+`L = 2 x one_way_latency_ms`. Monthly cost is `usd_per_hour x 730`; monthly profit is
+the simulated day's profit x 21 trading days. The "co-located rival" divides every
+rival delay by 100 (integer division, at least 1 ns).
 
 ## 7. Types
 
@@ -111,6 +121,6 @@ Rust code still uses `checked_add` so an overflow would stop the run, not wrap.
 | `bench.py` | Times Python, NumPy and Rust on the same job |
 | `charts.py` | Draws the four charts |
 | `pipeline.py` | Runs everything in order and writes `results/summary.json` |
-| `rust/` | `profit_curve` in Rust, plus a small command-line wrapper |
+| `rust/` | `profit_curve` and `profit_curve_sorted` in Rust, plus a small command-line wrapper |
 
 `make all` runs the whole thing from a clean clone.

@@ -1,8 +1,9 @@
 //! Command-line wrapper: `poam-race <opportunities stem> <delays.bin> <out.bin> [reps]`.
-//! Checks the input hash, runs the hot loop `reps` times, writes the profits once and
-//! prints timings as JSON. Only this file reads the clock.
+//! Checks the input hash, runs both versions (`loop` and `sorted`) `reps` times each,
+//! checks they agree, writes the profits once and prints timings as JSON.
+//! Only this file reads the clock.
 
-use poam_race::{decode, profit_curve};
+use poam_race::{decode, profit_curve, profit_curve_sorted};
 use sha2::{Digest, Sha256};
 use std::{env, fs, process, time::Instant};
 
@@ -33,22 +34,33 @@ fn main() {
     let opps = decode(&body).unwrap_or_else(|e| fail(&e));
     let delays = read_i64s(delays_path);
 
-    let mut timings_ns = Vec::with_capacity(reps);
-    let mut profits = Vec::new();
-    for _ in 0..reps.max(1) {
-        let start = Instant::now();
-        profits = std::hint::black_box(profit_curve(std::hint::black_box(&opps), &delays));
-        timings_ns.push(start.elapsed().as_nanos());
+    let (loop_profits, loop_ns) = time_reps(reps, || profit_curve(std::hint::black_box(&opps), &delays));
+    let (sorted_profits, sorted_ns) = time_reps(reps, || profit_curve_sorted(std::hint::black_box(&opps), &delays));
+    if loop_profits != sorted_profits {
+        fail("loop and sorted versions disagree");
     }
-    let out: Vec<u8> = profits.iter().flat_map(|p| p.to_le_bytes()).collect();
+    let out: Vec<u8> = loop_profits.iter().flat_map(|p| p.to_le_bytes()).collect();
     fs::write(out_path, &out).unwrap_or_else(|e| fail(&format!("{out_path}: {e}")));
     let out_hash: String = Sha256::digest(&out).iter().map(|b| format!("{b:02x}")).collect();
-    let timings: Vec<String> = timings_ns.iter().map(u128::to_string).collect();
+    let list = |t: &[u128]| t.iter().map(u128::to_string).collect::<Vec<_>>().join(", ");
     println!(
-        "{{\"races\": {}, \"delays\": {}, \"output_sha256\": \"{}\", \"timings_ns\": [{}]}}",
+        "{{\"races\": {}, \"delays\": {}, \"output_sha256\": \"{}\", \"timings_ns\": [{}], \"sorted_timings_ns\": [{}]}}",
         opps.len(),
         delays.len(),
         out_hash,
-        timings.join(", ")
+        list(&loop_ns),
+        list(&sorted_ns)
     );
 }
+
+fn time_reps(reps: usize, mut job: impl FnMut() -> Vec<i64>) -> (Vec<i64>, Vec<u128>) {
+    let mut out = Vec::new();
+    let mut times = Vec::with_capacity(reps);
+    for _ in 0..reps.max(1) {
+        let start = Instant::now();
+        out = std::hint::black_box(job());
+        times.push(start.elapsed().as_nanos());
+    }
+    (out, times)
+}
+

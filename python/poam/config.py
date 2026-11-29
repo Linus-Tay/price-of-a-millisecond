@@ -10,9 +10,9 @@ TRADING_DAY_S = 23_400  # 6.5 hours
 TRADING_DAYS_PER_YEAR = 252
 
 S0_CENTS = 10_000  # $100.00
-SIGMA_ANNUAL = 0.30  # the small wiggles
+SIGMA_ANNUAL = 0.20  # the small wiggles
 JUMPS_PER_S = 1.0
-JUMP_SIGMA = 0.0005  # about 5 cents at $100
+JUMP_SIGMA = 0.00015  # about 1.5 cents at $100
 
 HALF_SPREAD_CENTS = 1
 SHARES = 100

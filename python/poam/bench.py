@@ -42,14 +42,17 @@ def _time(fn, reps: int) -> tuple[list[int], object]:
     return times, result
 
 
-def run_rust(stem: Path, delays: np.ndarray, reps: int) -> tuple[list[int], np.ndarray, str]:
+def run_rust(stem: Path, delays: np.ndarray, reps: int) -> tuple[dict, np.ndarray, str]:
+    """Runs both Rust versions. Returns ({"loop": timings, "sorted": timings}, profits, output hash).
+    The Rust binary itself checks that its two versions agree."""
     with tempfile.TemporaryDirectory() as tmp:
         delays_path, out_path = Path(tmp) / "delays.bin", Path(tmp) / "out.bin"
         delays.astype("<i8").tofile(delays_path)
         cmd = [str(C.RUST_BIN), str(stem), str(delays_path), str(out_path), str(reps + 1)]
         report = json.loads(subprocess.check_output(cmd, text=True))
         profits = np.fromfile(out_path, dtype="<i8")
-    return report["timings_ns"][1:], profits, report["output_sha256"]  # first rep is the warm-up
+    timings = {"loop": report["timings_ns"][1:], "sorted": report["sorted_timings_ns"][1:]}  # first rep is the warm-up
+    return timings, profits, report["output_sha256"]
 
 
 def host() -> dict:
@@ -70,7 +73,7 @@ def run(opps: Opportunities, stem: Path = C.OPPS_STEM, reps_slow: int = 5, reps_
     np_t, np_out = _time(lambda: profit_curve_numpy(opps, delays), reps_fast)
     rust_t, rust_out, rust_hash = run_rust(stem, delays, reps_fast)
 
-    hashes = {"python_loop": output_hash(loop_out), "python_numpy": output_hash(np_out), "rust_loop": rust_hash}
+    hashes = {"python_loop": output_hash(loop_out), "python_numpy": output_hash(np_out), "rust": rust_hash}
     identical = len(set(hashes.values())) == 1 and output_hash(rust_out) == rust_hash
     if not identical:
         raise RuntimeError(f"implementations disagree, speed numbers do not count: {hashes}")
@@ -91,11 +94,12 @@ def run(opps: Opportunities, stem: Path = C.OPPS_STEM, reps_slow: int = 5, reps_
     return {
         "job": {"jumps": len(opps), "delays": len(delays), "races_checked": races},
         "identical_output": identical,
-        "output_sha256": hashes["rust_loop"],
+        "output_sha256": hashes["rust"],
         "results": [
-            summary(loop_t, "Python loop", "plain for-loops, the readable reference"),
-            summary(rust_t, "Rust loop", "the same loop, compiled"),
-            summary(np_t, "Python + NumPy", "a smarter algorithm: sort once, then one lookup per delay"),
+            summary(loop_t, "Python, simple loop", "plain for-loops, the readable reference"),
+            summary(rust_t["loop"], "Rust, simple loop", "the same loop, compiled"),
+            summary(np_t, "Python + NumPy, smarter algorithm", "sort once, then one lookup per delay"),
+            summary(rust_t["sorted"], "Rust, smarter algorithm", "the same smarter algorithm, compiled"),
         ],
         "host": host(),
     }

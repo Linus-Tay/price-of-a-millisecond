@@ -41,6 +41,29 @@ pub fn profit_curve(opps: &[Opportunity], delays_ns: &[i64]) -> Vec<i64> {
         .collect()
 }
 
+/// Same answer as `profit_curve`, with a smarter algorithm (mirrors
+/// `profit_curve_numpy` in Python). A race is won exactly when
+/// `delay < min(rival_ns, stale_ns)`, so sort the worthwhile races by that deadline
+/// once, keep running totals from the latest deadline down, and answer each delay
+/// with one binary search.
+pub fn profit_curve_sorted(opps: &[Opportunity], delays_ns: &[i64]) -> Vec<i64> {
+    let mut races: Vec<(i64, i64)> = opps
+        .iter()
+        .filter(|o| o.edge_cents > 0)
+        .map(|o| (o.rival_ns.min(o.stale_ns), o.edge_cents))
+        .collect();
+    races.sort_unstable();
+    // suffix[i] = total edge of races i.. ; suffix[len] = 0
+    let mut suffix = vec![0i64; races.len() + 1];
+    for i in (0..races.len()).rev() {
+        suffix[i] = suffix[i + 1].checked_add(races[i].1).expect("profit overflowed i64");
+    }
+    delays_ns
+        .iter()
+        .map(|&delay| suffix[races.partition_point(|&(deadline, _)| deadline <= delay)])
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -52,6 +75,15 @@ mod tests {
     #[test]
     fn tie_goes_to_the_rival() {
         assert_eq!(profit_curve(&[opp(100, 500, 1_000)], &[499, 500]), vec![100, 0]);
+        assert_eq!(profit_curve_sorted(&[opp(100, 500, 1_000)], &[499, 500]), vec![100, 0]);
+    }
+
+    #[test]
+    fn sorted_matches_loop_on_scrambled_inputs() {
+        let opps: Vec<_> = (0..500).map(|i| opp((i * 37) % 500 - 100, (i * 7919) % 3_000 + 1, (i * 104_729) % 5_000 + 1)).collect();
+        let delays: Vec<i64> = (0..80).map(|d| (d * 7_331) % 6_000).collect();
+        assert_eq!(profit_curve(&opps, &delays), profit_curve_sorted(&opps, &delays));
+        assert_eq!(profit_curve_sorted(&[], &[0, 5]), vec![0, 0]);
     }
 
     #[test]

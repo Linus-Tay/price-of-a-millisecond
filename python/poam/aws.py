@@ -31,8 +31,15 @@ class Setup:
         return self.usd_per_hour * HOURS_PER_MONTH
 
     @property
-    def delay_ns(self) -> int:
-        return round(self.one_way_ms * 1_000_000)
+    def race_delay_ns(self) -> int:
+        """Our delay L in the race: the price news travels to us, then our order travels
+        back. That is two one-way trips. Our own code's time is left out because it is
+        nanoseconds (chart 3)."""
+        return round(2 * self.one_way_ms * 1_000_000)
+
+    @property
+    def race_delay_ms(self) -> float:
+        return 2 * self.one_way_ms
 
 
 @dataclass(frozen=True)
@@ -41,7 +48,7 @@ class Step:
 
     slower: Setup
     faster: Setup
-    ms_saved: float
+    ms_saved: float  # of race delay (round trip)
     extra_cost_per_month: float
     extra_profit_per_month: float
 
@@ -80,7 +87,7 @@ def steps(setups: list[Setup], day_profit_cents_at: dict[str, float]) -> list[St
             Step(
                 slow,
                 fast,
-                slow.one_way_ms - fast.one_way_ms,
+                slow.race_delay_ms - fast.race_delay_ms,
                 fast.usd_per_month - slow.usd_per_month,
                 monthly_profit_usd(day_profit_cents_at[fast.name]) - monthly_profit_usd(day_profit_cents_at[slow.name]),
             )
