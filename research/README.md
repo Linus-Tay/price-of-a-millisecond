@@ -58,7 +58,8 @@ Caveats, also written in the CSV: the inter-region figures come from a
 third-party site that does not say whether they are one-way or round trip, so
 they were treated as round trip and halved. The two same-region figures are a
 customer's numbers quoted by AWS and are used as stated. The last row is a
-vendor benchmark on a large instance. Treat the delays as order-of-magnitude
+vendor benchmark on a large instance: its 21 microsecond median round trip was
+also halved. So three of the five delays are halved round trips. Treat the delays as order-of-magnitude
 figures, which is all the chart needs.
 
 ### The formula for chart 4
@@ -82,7 +83,7 @@ of the chart and be tried first.
 | Two servers in the same Availability Zone | about 50 microseconds | A trading firm, quoted by AWS | [S28] |
 | Across Availability Zones | about 400 microseconds | Same | [S28] |
 | AWS Local Zone to a stock exchange | about 1 millisecond | AWS | [S28] |
-| Messaging round trip, two instances in a cluster placement group | median 21 µs, 99th percentile 32 µs | AWS and Aeron benchmark, 2026 | [S29] |
+| Messaging round trip, two instances in a cluster placement group | median 21 µs, 99th percentile 32 µs | AWS and Aeron 2025 benchmark, published February 2026 | [S29] |
 | Distance between Availability Zones | up to 100 km | AWS | [S18] |
 
 AWS does not publish a guaranteed figure. These are the best public ones.
