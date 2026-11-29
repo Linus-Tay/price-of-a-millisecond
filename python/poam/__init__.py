@@ -1,5 +1,1 @@
-"""The Price of a Millisecond: Python reference implementation.
-
-This package is the readable reference and the correctness oracle. Every other
-implementation must reproduce its canonical hash (SPEC.md section 12).
-"""
+"""The Price of a Millisecond: a toy latency race, in Python (reference) and Rust."""
