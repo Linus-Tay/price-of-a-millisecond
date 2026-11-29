@@ -95,7 +95,7 @@ profitable jumps. Chart 1 draws this curve over the simulated points.
 | Time, delay | i64 | nanoseconds |
 | Counts | i64 | jumps |
 
-A day's total profit is at most about 10^5 jumps x 10^5 cents, far inside i64. The
+A day's total profit is at most about 10^5 jumps x 10^5 cents = 10^10, far inside i64 (about 9 x 10^18). The
 Rust code still uses `checked_add` so an overflow would stop the run, not wrap.
 
 ## 8. Code layout
@@ -110,6 +110,7 @@ Rust code still uses `checked_add` so an overflow would stop the run, not wrap.
 | `aws.py` | Reads the sourced AWS figures and works out cost against profit |
 | `bench.py` | Times Python, NumPy and Rust on the same job |
 | `charts.py` | Draws the four charts |
+| `pipeline.py` | Runs everything in order and writes `results/summary.json` |
 | `rust/` | `profit_curve` in Rust, plus a small command-line wrapper |
 
 `make all` runs the whole thing from a clean clone.

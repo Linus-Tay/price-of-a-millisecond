@@ -54,3 +54,9 @@ def generate(seed: int = C.SEED, day_s: float = C.TRADING_DAY_S) -> Opportunitie
 
     edge_cents = (np.abs(after - before) - C.HALF_SPREAD_CENTS) * C.SHARES - C.FEE_CENTS
     return Opportunities(edge_cents.astype(np.int64), rival_ns, stale_ns)
+
+
+def with_faster_rival(opps: Opportunities, divide_by: int) -> Opportunities:
+    """The same jumps, but a rival whose every delay is `divide_by` times shorter
+    (for example a rival co-located at the exchange). Integer division, at least 1 ns."""
+    return Opportunities(opps.edge_cents, np.maximum(opps.rival_ns // divide_by, 1), opps.stale_ns)

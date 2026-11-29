@@ -1,0 +1,229 @@
+{
+  "market": {
+    "jumps": 23267,
+    "worth_taking": 17999,
+    "avg_edge_usd": 3.880343352408467,
+    "best_day_usd": 69842.3,
+    "input_sha256": "7016d3f5e9a937090e71760f3dc444e177cc28d0b4cb2e45dabb04fa38fd6b30"
+  },
+  "chart1": {
+    "0ms": {
+      "simulated_usd": 69842.3,
+      "formula_usd": 69842.3
+    },
+    "0.5ms": {
+      "simulated_usd": 50105.9,
+      "formula_usd": 49887.93
+    },
+    "1ms": {
+      "simulated_usd": 21078.2,
+      "formula_usd": 21180.75
+    },
+    "1.5ms": {
+      "simulated_usd": 7034.0,
+      "formula_usd": 6885.35
+    },
+    "2ms": {
+      "simulated_usd": 2029.9,
+      "formula_usd": 2128.16
+    },
+    "2.5ms": {
+      "simulated_usd": 647.3,
+      "formula_usd": 668.99
+    },
+    "3ms": {
+      "simulated_usd": 196.8,
+      "formula_usd": 218.21
+    },
+    "3.5ms": {
+      "simulated_usd": 93.1,
+      "formula_usd": 74.2
+    },
+    "4ms": {
+      "simulated_usd": 16.2,
+      "formula_usd": 26.28
+    },
+    "4.5ms": {
+      "simulated_usd": 7.7,
+      "formula_usd": 9.67
+    },
+    "5ms": {
+      "simulated_usd": 0.0,
+      "formula_usd": 3.69
+    }
+  },
+  "closed_form_check": [
+    {
+      "delay_ms": 0.01,
+      "simulated_win_rate": 0.9961108950497249,
+      "formula_win_rate": 0.9950124791926823,
+      "races": 17999
+    },
+    {
+      "delay_ms": 0.1,
+      "simulated_win_rate": 0.9536085338074337,
+      "formula_win_rate": 0.9512274643560824,
+      "races": 17999
+    },
+    {
+      "delay_ms": 0.5,
+      "simulated_win_rate": 0.7165398077670981,
+      "formula_win_rate": 0.7142938676122375,
+      "races": 17999
+    },
+    {
+      "delay_ms": 1.0,
+      "simulated_win_rate": 0.30535029723873547,
+      "formula_win_rate": 0.3032653298563167,
+      "races": 17999
+    },
+    {
+      "delay_ms": 2.0,
+      "simulated_win_rate": 0.028723817989888326,
+      "formula_win_rate": 0.030470909283403003,
+      "races": 17999
+    },
+    {
+      "delay_ms": 3.0,
+      "simulated_win_rate": 0.0030001666759264405,
+      "formula_win_rate": 0.003124314372145595,
+      "races": 17999
+    }
+  ],
+  "chart2": {
+    "plateau_end_ns": 107170,
+    "cliff_end_ns": 1811946
+  },
+  "chart4": {
+    "setups": [
+      {
+        "setup": "far_region",
+        "instance": "c7i.large",
+        "one_way_ms": 110.27,
+        "usd_per_month": 75.12,
+        "profit_per_month_rival_1ms": 0.0,
+        "profit_per_month_rival_10us": 0.0
+      },
+      {
+        "setup": "nearby_region",
+        "instance": "c7i.large",
+        "one_way_ms": 6.825,
+        "usd_per_month": 65.12,
+        "profit_per_month_rival_1ms": 0.0,
+        "profit_per_month_rival_10us": 0.0
+      },
+      {
+        "setup": "same_region_other_az",
+        "instance": "c7i.large",
+        "one_way_ms": 0.4,
+        "usd_per_month": 65.12,
+        "profit_per_month_rival_1ms": 1162591.5,
+        "profit_per_month_rival_10us": 0.0
+      },
+      {
+        "setup": "same_az",
+        "instance": "c7i.large",
+        "one_way_ms": 0.05,
+        "usd_per_month": 65.12,
+        "profit_per_month_rival_1ms": 1434415.5,
+        "profit_per_month_rival_10us": 825.3
+      },
+      {
+        "setup": "same_az_cluster_placement_group",
+        "instance": "c6in.16xlarge",
+        "one_way_ms": 0.0105,
+        "usd_per_month": 2649.02,
+        "profit_per_month_rival_1ms": 1460650.8,
+        "profit_per_month_rival_10us": 677518.8
+      }
+    ],
+    "steps_rival_1ms": [
+      {
+        "from": "far_region",
+        "to": "nearby_region",
+        "ms_saved": 103.445,
+        "extra_cost_per_month": -10.0,
+        "extra_profit_per_month": 0.0,
+        "cost_per_ms_saved": -0.1,
+        "profit_per_ms_saved": 0.0,
+        "worth_it": true
+      },
+      {
+        "from": "nearby_region",
+        "to": "same_region_other_az",
+        "ms_saved": 6.425,
+        "extra_cost_per_month": 0.0,
+        "extra_profit_per_month": 1162591.5,
+        "cost_per_ms_saved": 0.0,
+        "profit_per_ms_saved": 180948.09,
+        "worth_it": true
+      },
+      {
+        "from": "same_region_other_az",
+        "to": "same_az",
+        "ms_saved": 0.35,
+        "extra_cost_per_month": 0.0,
+        "extra_profit_per_month": 271824.0,
+        "cost_per_ms_saved": 0.0,
+        "profit_per_ms_saved": 776640.0,
+        "worth_it": true
+      },
+      {
+        "from": "same_az",
+        "to": "same_az_cluster_placement_group",
+        "ms_saved": 0.0395,
+        "extra_cost_per_month": 2583.91,
+        "extra_profit_per_month": 26235.3,
+        "cost_per_ms_saved": 65415.39,
+        "profit_per_ms_saved": 664184.81,
+        "worth_it": true
+      }
+    ]
+  },
+  "chart3": {
+    "job": {
+      "jumps": 23267,
+      "delays": 837,
+      "races_checked": 19474479
+    },
+    "identical_output": true,
+    "output_sha256": "7b848b9e8e7773b2d230040bf74d23843b517dd33ab6c776102402669f51eb90",
+    "results": [
+      {
+        "label": "Python loop",
+        "how": "plain for-loops, the readable reference",
+        "reps": 5,
+        "median_ms": 849.864051,
+        "min_ms": 847.314415,
+        "max_ms": 856.338438,
+        "ns_per_race": 43.63988638669101
+      },
+      {
+        "label": "Rust loop",
+        "how": "the same loop, compiled",
+        "reps": 50,
+        "median_ms": 45.107225,
+        "min_ms": 43.827203,
+        "max_ms": 48.404998,
+        "ns_per_race": 2.316222426284164
+      },
+      {
+        "label": "Python + NumPy",
+        "how": "a smarter algorithm: sort once, then one lookup per delay",
+        "reps": 50,
+        "median_ms": 1.3514775,
+        "min_ms": 1.317058,
+        "max_ms": 1.398512,
+        "ns_per_race": 0.06939736359570903
+      }
+    ],
+    "host": {
+      "python": "3.13.18",
+      "numpy": "2.5.3",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "cpus": 4,
+      "cpu": "Intel(R) Xeon(R) Processor",
+      "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)"
+    }
+  }
+}
