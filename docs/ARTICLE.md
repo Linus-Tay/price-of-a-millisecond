@@ -283,7 +283,8 @@ This is a toy model, not a trading system, and the numbers should be read that w
   re-checking in the AWS console. The latency figures are vendor and customer
   claims, not guarantees. Three of the one-way figures were halved from round-trip
   numbers and are doubled back here; the two zone figures did not say which they
-  were and are treated as one-way. See the notes in
+  were and are treated as one-way, so their round trips may be overstated by up
+  to 2x. That moves those two bars, not the shape of the result. See the notes in
   [research/aws_setups.csv](../research/aws_setups.csv).
 - **The benchmark ran on one shared cloud machine** with 4 virtual CPUs. Times will
   differ on other hardware, and from run to run by a few percent; the ratios are
