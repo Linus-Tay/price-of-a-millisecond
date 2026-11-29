@@ -40,3 +40,8 @@ data/*.events
 # Raw run output (curated charts and tables in results/ are committed)
 results/raw/
 *.hgrm
+
+# Streams other than the golden one are regenerated
+data/
+!golden/
+results/runs/

@@ -1,0 +1,29 @@
+{
+  "file": "stream_10.bin",
+  "records": 5137,
+  "counts": {
+    "A_QUOTE": 4933,
+    "B_QUOTE": 194,
+    "COMP_ORDER": 10
+  },
+  "sha256": "2d46d29ff149a175e8c267a6da148a2967529c46fe79090208f658b96c2019f5",
+  "numpy_version": "2.5.3",
+  "params": {
+    "seed": 20261129,
+    "duration_s": 10.0,
+    "s0": 100.0,
+    "tick": 0.01,
+    "sigma_annual": 0.3,
+    "a_rate_hz": 500.0,
+    "jump_rate_hz": 2.0,
+    "mu_j": 0.0,
+    "sigma_j": 0.0005,
+    "h_a": 1,
+    "h_b": 1,
+    "b_lag_mean_ns": 1000000.0,
+    "b_size": 10,
+    "comp_theta": 2,
+    "comp_median_ns": 100000.0,
+    "comp_sigma": 1.0
+  }
+}
