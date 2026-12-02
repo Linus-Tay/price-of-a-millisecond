@@ -1,0 +1,48 @@
+key,value,unit,year,source_id,note
+lse_races_per_day_per_ftse100_stock,537,races/day,2015,S2,
+lse_race_margin_low,5,microseconds,2015,S2,winner vs first loser
+lse_race_margin_high,10,microseconds,2015,S2,winner vs first loser
+lse_race_prize,2,GBP,2015,S2,about; a bit more than half a tick
+lse_latency_arb_tax,0.42,basis points,2015,S2,race profits / trading volume
+lse_share_of_volume_in_races,20,percent,2015,S1,FCA summary says 22
+uk_annual_race_value,60000000,GBP/year,2015,S2,estimate
+global_equities_annual_race_value,5000000000,USD/year,2015,S1,authors' extrapolation
+es_spy_annual_value,75000000,USD/year,2011,S4,order of magnitude; working paper
+es_spy_median_duration_2005,97,milliseconds,2005,S4,
+es_spy_median_duration_2011,7,milliseconds,2011,S4,
+spread_networks_cost,300000000,USD,2010,S4,reported estimate
+chi_ny_round_trip_before_spread,16,milliseconds,2010,S4,
+chi_ny_round_trip_spread_fibre,13,milliseconds,2010,S4,
+chi_ny_round_trip_microwave,8.5,milliseconds,2013,S4,
+microwave_link_capex,8000000,USD,2012,S7,estimated average per link
+aurora_carteret_distance,1179,km,2013,S7,straight line
+aurora_carteret_light_limit_one_way,3.93,milliseconds,2013,S7,vacuum
+aurora_carteret_microwave_one_way,3.982,milliseconds,2016,S15,operator claim
+fibre_group_index_1550nm,1.4679,ratio,2025,S13,typical value
+aws_c7i_large_on_demand,0.0892,USD/hour,2026,S20,us-east-1 Linux; third-party; re-verify
+aws_c7i_xlarge_on_demand,0.1785,USD/hour,2026,S20,us-east-1 Linux; third-party; re-verify
+aws_c7i_2xlarge_on_demand,0.3570,USD/hour,2026,S20,us-east-1 Linux; third-party; re-verify
+aws_c7i_24xlarge_on_demand,4.2840,USD/hour,2026,S20,family table only; re-verify
+aws_c7i_metal_24xl_on_demand,4.2840,USD/hour,2026,S20,family table only; re-verify
+aws_c6in_24xlarge_on_demand,5.4432,USD/hour,2026,S21,third-party; dated 2026-04-17; re-verify
+aws_cluster_placement_group_charge,0,USD,2026,S23,no charge
+aws_dedicated_instance_region_fee,2,USD/hour,2026,S24,per Region
+aws_same_az_latency,50,microseconds,2022,S28,approx; customer figure quoted by AWS
+aws_cross_az_latency,400,microseconds,2022,S28,approx; customer figure quoted by AWS
+aws_local_zone_to_exchange,1,milliseconds,2022,S28,AWS blog
+aws_az_max_separation,100,km,2026,S18,
+aeron_cpg_p50_100k,21,microseconds,2026,S29,c6in.16xlarge; OSS Java driver; round trip
+aeron_cpg_p99_100k,32,microseconds,2026,S29,
+aeron_cpg_p999_100k,46,microseconds,2026,S29,
+aeron_cpg_p50_1m,30,microseconds,2026,S29,
+aeron_cpg_p99_1m,57,microseconds,2026,S29,
+aeron_cpg_p999_1m,206,microseconds,2026,S29,
+nasdaq_colo_fibre_10g,11000,USD/month,2026,S31,
+nasdaq_colo_fibre_10g_ultra,18500,USD/month,2026,S31,
+nasdaq_colo_fibre_40g,22000,USD/month,2026,S31,
+nasdaq_colo_power_2x20a,1320,USD/month,2026,S31,
+nasdaq_depth_direct_access,3340,USD/month,2026,S32,per firm
+nasdaq_depth_non_display_platform,5480,USD/month,2026,S32,per trading platform
+iex_speed_bump,350,microseconds,2016,S19,each way
+knight_capital_loss,460000000,USD,2012,S33,more than
+knight_capital_duration,45,minutes,2012,S33,

@@ -1,0 +1,15 @@
+[project]
+name = "poam"
+version = "0.1.0"
+description = "The Price of a Millisecond: a toy latency race"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130

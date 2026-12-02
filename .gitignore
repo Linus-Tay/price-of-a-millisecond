@@ -33,10 +33,6 @@ cmake-build-*/
 .gradle/
 out/
 
-# Generated data (regenerated from the pinned seed)
-data/*.bin
-data/*.events
-
-# Raw run output (curated charts and tables in results/ are committed)
-results/raw/
-*.hgrm
+# Generated data (regenerated from the pinned seed by `make all`)
+data/
+rust/target/
