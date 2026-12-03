@@ -12,27 +12,31 @@ AWS charges, how fast AWS is, and what speed is worth in real markets.
 
 ## 1. Numbers for chart 4: what speed costs on AWS
 
-US East (N. Virginia), Linux, On-Demand, collected 2026-11-29.
+US East (N. Virginia), Linux, On-Demand. First collected 2026-11-29 from price-tracking
+sites, then checked on 2026-12-03 against AWS's own Price List API (publication
+date 2026-12-01). Every price matched. [S41]
 
 | Instance | vCPU | Per hour | Per month (x730 h, derived) | Source |
 |---|---|---|---|---|
-| c7i.large | 2 | $0.0892 | $65 | [S20] |
-| c7i.xlarge | 4 | $0.1785 | $130 | [S20] |
-| c7i.2xlarge | 8 | $0.3570 | $261 | [S20] |
-| c7i.metal-24xl (bare metal, no hypervisor) | 96 | $4.2840 | $3,127 | [S20] |
-| c6in.24xlarge (network-optimised) | 96 | $5.4432 | $3,974 | [S21] |
+| c7i.large | 2 | $0.08925 | $65 | [S41] |
+| c7i.xlarge | 4 | $0.1785 | $130 | [S41] |
+| c7i.2xlarge | 8 | $0.3570 | $261 | [S41] |
+| c7i.metal-24xl (bare metal, no hypervisor) | 96 | $4.2840 | $3,127 | [S41] |
+| c6in.24xlarge (network-optimised) | 96 | $5.4432 | $3,974 | [S41] |
 
-**These prices come from price-tracking sites, because AWS's own price table did
-not load when read. Confirm them in the AWS console before publishing.**
+**These are AWS's own list prices**, read from the AWS Price List API, the
+machine-readable source behind the AWS pricing pages. [S41] AWS lists c7i.large at
+$0.08925 an hour; earlier drafts rounded it to $0.0892, which changes no figure
+in the article. Prices change, so the date matters.
 
 Three facts that shape the chart:
 
 - **Billing is per second**, with a 60-second minimum. [S22] A 20-minute
-  benchmark on c7i.large costs about 3 cents (derived: $0.0892 x 20/60).
+  benchmark on c7i.large costs about 3 cents (derived: $0.08925 x 20/60).
 - **A cluster placement group is free.** It "packs instances close together
   inside an Availability Zone" and AWS recommends it for low network latency.
   "There is no charge for creating a placement group." [S23]
-- **Bare metal is 48 times the price of c7i.large** (derived: $4.2840 / $0.0892),
+- **Bare metal is 48 times the price of c7i.large** (derived: $4.2840 / $0.08925),
   because it only comes in the 96-vCPU size.
 
 ### Deployment setups for chart 4, slow to fast
@@ -42,11 +46,11 @@ imagined to sit in US East (N. Virginia).
 
 | Setup | Instance | Per hour | One-way delay to the venue | Sources |
 |---|---|---|---|---|
-| Far region (Singapore) | c7i.large | $0.1029 | about 110 ms | [S38][S39] |
-| Nearby region (Ohio) | c7i.large | $0.0892 | about 6.8 ms | [S38][S39] |
-| Same region, different Availability Zone | c7i.large | $0.0892 | about 0.4 ms | [S20][S28] |
-| Same Availability Zone | c7i.large | $0.0892 | about 0.05 ms | [S20][S28] |
-| Same zone, cluster placement group, network-optimised | c6in.16xlarge | $3.6288 (derived) | about 0.01 ms | [S40][S29] |
+| Far region (Singapore) | c7i.large | $0.1029 | about 110 ms | [S41][S39] |
+| Nearby region (Ohio) | c7i.large | $0.08925 | about 6.8 ms | [S41][S39] |
+| Same region, different Availability Zone | c7i.large | $0.08925 | about 0.4 ms | [S41][S28] |
+| Same Availability Zone | c7i.large | $0.08925 | about 0.05 ms | [S41][S28] |
+| Same zone, cluster placement group, network-optimised | c6in.16xlarge | $3.6288 | about 0.01 ms | [S41][S29] |
 
 **The surprise in this table:** the first four rows cost the same or less as
 you go down, while the delay falls by a factor of about 2,000. Almost all the
@@ -125,5 +129,6 @@ Zone, so it gives up the multi-zone resilience AWS normally recommends. [S23]
 - Most of the market evidence is from 2005 to 2016.
 - The $5 billion figure is the authors' extrapolation from one exchange.
 - The AWS latency figures are vendor and customer claims, not guarantees.
-- The AWS prices are third-party listings until re-checked.
+- The AWS prices are list prices on one date (2026-12-03), On-Demand, before any
+  discount, tax or data-transfer charge.
 - [sources.md](sources.md) lists what was looked for and not found.

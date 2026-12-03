@@ -111,7 +111,7 @@
         "instance": "c7i.large",
         "one_way_ms": 6.825,
         "race_delay_ms": 13.65,
-        "usd_per_month": 65.12,
+        "usd_per_month": 65.15,
         "profit_per_month_rival_1ms": 0.0,
         "profit_per_month_rival_10us": 0.0
       },
@@ -120,7 +120,7 @@
         "instance": "c7i.large",
         "one_way_ms": 0.4,
         "race_delay_ms": 0.8,
-        "usd_per_month": 65.12,
+        "usd_per_month": 65.15,
         "profit_per_month_rival_1ms": 82330.5,
         "profit_per_month_rival_10us": 0.0
       },
@@ -129,7 +129,7 @@
         "instance": "c7i.large",
         "one_way_ms": 0.05,
         "race_delay_ms": 0.1,
-        "usd_per_month": 65.12,
+        "usd_per_month": 65.15,
         "profit_per_month_rival_1ms": 175534.8,
         "profit_per_month_rival_10us": 0.0
       },
@@ -148,7 +148,7 @@
         "from": "far_region",
         "to": "nearby_region",
         "ms_saved": 206.89,
-        "extra_cost_per_month": -10.0,
+        "extra_cost_per_month": -9.96,
         "extra_profit_per_month": 0.0,
         "cost_per_ms_saved": -0.05,
         "profit_per_ms_saved": 0.0,
@@ -178,9 +178,9 @@
         "from": "same_az",
         "to": "same_az_cluster_placement_group",
         "ms_saved": 0.079,
-        "extra_cost_per_month": 2583.91,
+        "extra_cost_per_month": 2583.87,
         "extra_profit_per_month": 6213.9,
-        "cost_per_ms_saved": 32707.7,
+        "cost_per_ms_saved": 32707.23,
         "profit_per_ms_saved": 78656.96,
         "worth_it": true
       }

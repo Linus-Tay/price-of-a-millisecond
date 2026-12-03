@@ -7,7 +7,8 @@ of times more than a cloud instance. The model at the end turns any latency
 improvement into one number, dollars per microsecond saved per month, that can be
 compared directly with the extra profit the simulator reports.
 
-Prices were collected on 2026-11-29 for US East (N. Virginia), Linux, On-Demand.
+Prices were collected on 2026-11-29 for US East (N. Virginia), Linux, On-Demand,
+and checked against AWS's own Price List API on 2026-12-03. [S41]
 **Prices change. Re-check them on the day of the final run.** See section 3.6 for
 how each price was verified.
 
@@ -18,19 +19,19 @@ workload is single-threaded, CPU-bound and small in memory.
 
 | Instance | vCPU | Memory | On-Demand per hour | Per day (x24) | Per month (x730 h) | Source |
 |---|---|---|---|---|---|---|
-| c7i.large | 2 | 4 GiB | $0.0892 | $2.14 | $65 | [S20] |
-| c7i.xlarge | 4 | 8 GiB | $0.1785 | $4.28 | $130 | [S20] |
-| c7i.2xlarge | 8 | 16 GiB | $0.3570 | $8.57 | $261 | [S20] |
-| c7i.24xlarge | 96 | 192 GiB | $4.2840 | $102.82 | $3,127 | [S20], family table only |
-| c7i.metal-24xl (bare metal) | 96 | 192 GiB | $4.2840 | $102.82 | $3,127 | [S20], family table only |
-| c6in.24xlarge (network-optimised, 150 Gbit) | 96 | 192 GiB | $5.4432 | $130.64 | $3,974 | [S21], dated April 2026 |
+| c7i.large | 2 | 4 GiB | $0.08925 | $2.14 | $65 | [S41] |
+| c7i.xlarge | 4 | 8 GiB | $0.1785 | $4.28 | $130 | [S41] |
+| c7i.2xlarge | 8 | 16 GiB | $0.3570 | $8.57 | $261 | [S41] |
+| c7i.24xlarge | 96 | 192 GiB | $4.2840 | $102.82 | $3,127 | [S41] |
+| c7i.metal-24xl (bare metal) | 96 | 192 GiB | $4.2840 | $102.82 | $3,127 | [S41] |
+| c6in.24xlarge (network-optimised, 150 Gbit) | 96 | 192 GiB | $5.4432 | $130.64 | $3,974 | [S41] |
 
 The per-day and per-month columns are derived from the hourly price.
 
 Things a Solutions Architect would point out:
 
 - **Billing is per second** with a 60-second minimum for Linux. [S22] A 20-minute
-  benchmark on c7i.large costs about 3 cents (derived: $0.0892 x 20/60). The whole
+  benchmark on c7i.large costs about 3 cents (derived: $0.08925 x 20/60). The whole
   study can be run for less than the price of a coffee.
 - **Bare metal costs the same per hour as the largest virtual size** in this
   family, but only comes in the 96-vCPU size. Getting rid of the hypervisor means
@@ -166,15 +167,15 @@ not from the size of the machine.
 
 ## 3.6 How these prices were checked
 
-- The AWS On-Demand pricing page was read, but its price tables load dynamically
-  and did not appear in the text. The page did confirm per-second billing. [S22]
-- c7i.large, c7i.xlarge and c7i.2xlarge prices come from a third-party price
-  tracker's page for each instance. [S20] The c7i.24xlarge and c7i.metal-24xl
-  prices come from the family table on the same site and were not cross-checked
-  against a second source.
-- The c6in.24xlarge price comes from a second third-party tracker, last updated
-  April 2026. [S21]
-- **Before the final write-up, confirm every price in the AWS console or the AWS
-  Pricing Calculator** and update `../data/reference_figures.csv`. The prices here
-  are good enough to design the model, and should be re-verified before they are
-  published as fact.
+- First pass, 2026-11-29: the AWS On-Demand pricing page was read, but its price
+  tables load dynamically and did not appear in the text. The page did confirm
+  per-second billing. [S22] Prices were taken from third-party trackers instead.
+  [S20][S21][S38][S40]
+- Second pass, 2026-12-03: every EC2 price in this folder was checked against
+  AWS's own Price List API (offer file published 2026-12-01, prices effective
+  2026-11-01), filtered to On-Demand, Linux, shared tenancy, no pre-installed
+  software. [S41] All of them matched. The only difference is rounding: AWS lists
+  c7i.large at $0.08925 an hour, which earlier drafts wrote as $0.0892.
+- The c6in.16xlarge price used in chart 4 ($3.6288) was first derived as 32 x the
+  c6in.large price. AWS lists it directly at the same figure.
+- Prices change. Re-run the check on the day of any final publication.

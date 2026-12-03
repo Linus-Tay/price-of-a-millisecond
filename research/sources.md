@@ -1,6 +1,6 @@
 # Sources
 
-Every figure in this folder traces to a row here. All were accessed on 2026-11-29.
+Every figure in this folder traces to a row here. All were accessed on 2026-11-29, except S41 (2026-12-03).
 
 **How to read the "Checked" column**
 
@@ -54,6 +54,7 @@ Every figure in this folder traces to a row here. All were accessed on 2026-11-2
 | S38 | DoiT, c7i.large price pages for ap-southeast-1, us-west-2 and us-east-2. https://www.doit.com/compute/spot/ap-southeast-1/c7i.large | c7i.large prices outside us-east-1 | Third-party. Undated |
 | S39 | Economize, AWS inter-region latency pages. https://www.economize.cloud/resources/aws/latency/ap-southeast-1-vs-us-east-1/ and https://www.economize.cloud/resources/aws/latency/us-east-1-vs-us-east-2/ | 220.54 ms Singapore to N. Virginia; 13.65 ms N. Virginia to Ohio | Third-party. No method, date or one-way/round-trip label given; treated as round trip |
 | S40 | Holori and Economize, c6in.large price pages (updated 13 September 2026 and 26 November 2026). https://calculator.holori.com/aws/ec2/c6in.large | c6in.large at $0.1134 per hour, used to derive the c6in.16xlarge price | Third-party. Two sites agree |
+| S41 | AWS Price List API, EC2 offer files for us-east-1, us-east-2 and ap-southeast-1 (publication date 2026-12-01, prices effective 2026-11-01). https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.csv (swap the Region code for the others) | On-Demand Linux prices for every instance used: c7i.large, c7i.xlarge, c7i.2xlarge, c7i.24xlarge, c7i.metal-24xl, c6in.large, c6in.16xlarge, c6in.24xlarge | Read. AWS's own machine-readable price list. Filtered to On-Demand, Linux, shared tenancy, no pre-installed software. Confirms S20, S21, S38 and S40 |
 
 ## Things looked for and not found
 
@@ -68,6 +69,6 @@ Stated so nobody assumes they were checked.
 
 ## Before publishing the article
 
-1. Re-check every AWS price against the AWS console or Pricing Calculator.
+1. ~~Re-check every AWS price against the AWS console or Pricing Calculator.~~ Done on 2026-12-03 against the AWS Price List API [S41]; all matched. Repeat if publishing much later.
 2. Check the figures marked "Read (part)", "Secondary" or "draft" against the final published versions, especially S4, S10, S34 and S36.
 3. Keep the year next to every figure. Most of the academic evidence is from 2005 to 2016.
