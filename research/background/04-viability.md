@@ -68,8 +68,8 @@ nobody would be allowed to run.
 
 - **Clocks.** EU rules require high-frequency traders to keep their clocks within
   100 microseconds of UTC and to timestamp at 1 microsecond granularity or better. [S36]
-  (This figure is from a report on the draft rule and should be checked against
-  the final text before being quoted in the article.) AWS describes its
+  (This figure is from a secondary report on the draft rule, not the final text,
+  and is not quoted in the article.) AWS describes its
   trading-oriented Outposts racks as using the Precision Time Protocol to
   synchronise systems "to nanosecond accuracy". [S27]
 - **Measuring without slowing down.** Logging in the hot path adds latency and

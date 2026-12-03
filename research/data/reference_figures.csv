@@ -19,12 +19,12 @@ aurora_carteret_distance,1179,km,2013,S7,straight line
 aurora_carteret_light_limit_one_way,3.93,milliseconds,2013,S7,vacuum
 aurora_carteret_microwave_one_way,3.982,milliseconds,2016,S15,operator claim
 fibre_group_index_1550nm,1.4679,ratio,2025,S13,typical value
-aws_c7i_large_on_demand,0.0892,USD/hour,2026,S20,us-east-1 Linux; third-party; re-verify
-aws_c7i_xlarge_on_demand,0.1785,USD/hour,2026,S20,us-east-1 Linux; third-party; re-verify
-aws_c7i_2xlarge_on_demand,0.3570,USD/hour,2026,S20,us-east-1 Linux; third-party; re-verify
-aws_c7i_24xlarge_on_demand,4.2840,USD/hour,2026,S20,family table only; re-verify
-aws_c7i_metal_24xl_on_demand,4.2840,USD/hour,2026,S20,family table only; re-verify
-aws_c6in_24xlarge_on_demand,5.4432,USD/hour,2026,S21,third-party; dated 2026-04-17; re-verify
+aws_c7i_large_on_demand,0.08925,USD/hour,2026,S41,us-east-1 Linux; AWS Price List API 2026-12-03
+aws_c7i_xlarge_on_demand,0.1785,USD/hour,2026,S41,us-east-1 Linux; AWS Price List API 2026-12-03
+aws_c7i_2xlarge_on_demand,0.3570,USD/hour,2026,S41,us-east-1 Linux; AWS Price List API 2026-12-03
+aws_c7i_24xlarge_on_demand,4.2840,USD/hour,2026,S41,us-east-1 Linux; AWS Price List API 2026-12-03
+aws_c7i_metal_24xl_on_demand,4.2840,USD/hour,2026,S41,us-east-1 Linux; AWS Price List API 2026-12-03
+aws_c6in_24xlarge_on_demand,5.4432,USD/hour,2026,S41,us-east-1 Linux; AWS Price List API 2026-12-03
 aws_cluster_placement_group_charge,0,USD,2026,S23,no charge
 aws_dedicated_instance_region_fee,2,USD/hour,2026,S24,per Region
 aws_same_az_latency,50,microseconds,2022,S28,approx; customer figure quoted by AWS

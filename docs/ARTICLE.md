@@ -279,9 +279,10 @@ This is a toy model, not a trading system, and the numbers should be read that w
   always sell at the fair price afterwards, and the slow venue's delay is random but
   well behaved. Real markets have queues, partial fills (getting only part of the
   shares you asked for), many rivals, and losing a race can cost money.
-- **The AWS figures are estimates.** Prices come from price-tracking sites and need
-  re-checking in the AWS console. The latency figures are vendor and customer
-  claims, not guarantees. Three of the one-way figures were halved from round-trip
+- **The AWS latency figures are estimates.** The prices are AWS's own On-Demand
+  list prices, checked against the AWS Price List API on 3 December 2026; they
+  leave out discounts, tax and data transfer. The latency figures are vendor and
+  customer claims, not guarantees. Three of the one-way figures were halved from round-trip
   numbers and are doubled back here; the two zone figures did not say which they
   were and are treated as one-way, so their round trips may be overstated by up
   to 2x. That moves those two bars, not the shape of the result. See the notes in
