@@ -16,7 +16,7 @@ AWS prices. Simulation only: nothing here connects to a market.
 
 ## Run it
 
-You need Python 3.11+ and a Rust toolchain (`cargo`). Then:
+You need Python 3.11+ and a recent Rust toolchain (1.87+, `cargo`). Then:
 
 ```
 make all
@@ -74,3 +74,7 @@ Other targets: `make test`, `make charts`, `make clean`.
 
 The price model is the jump-diffusion model described in John C. Hull,
 *Options, Futures, and Other Derivatives*.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

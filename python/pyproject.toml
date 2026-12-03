@@ -3,6 +3,8 @@ name = "poam"
 version = "0.1.0"
 description = "The Price of a Millisecond: a toy latency race"
 requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Linus Tay" }]
 dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
 
 [project.optional-dependencies]
