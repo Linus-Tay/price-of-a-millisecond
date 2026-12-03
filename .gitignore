@@ -21,18 +21,6 @@ htmlcov/
 # Rust
 target/
 
-# C++
-build/
-cmake-build-*/
-*.o
-*.a
-*.so
-
-# Java
-*.class
-.gradle/
-out/
-
 # Generated data (regenerated from the pinned seed by `make all`)
 data/
 rust/target/

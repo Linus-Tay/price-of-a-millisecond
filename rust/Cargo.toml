@@ -2,6 +2,8 @@
 name = "poam-race"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
+authors = ["Linus Tay"]
 description = "The hot loop of The Price of a Millisecond, ported from Python"
 
 [dependencies]

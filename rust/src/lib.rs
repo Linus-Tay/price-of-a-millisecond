@@ -13,7 +13,7 @@ pub const RECORD_BYTES: usize = 24;
 
 /// Decode 24-byte little-endian records (i64 edge_cents, i64 rival_ns, i64 stale_ns).
 pub fn decode(body: &[u8]) -> Result<Vec<Opportunity>, String> {
-    if body.len() % RECORD_BYTES != 0 {
+    if !body.len().is_multiple_of(RECORD_BYTES) {
         return Err(format!("file length {} is not a multiple of {RECORD_BYTES}", body.len()));
     }
     let field = |rec: &[u8], i: usize| i64::from_le_bytes(rec[i * 8..i * 8 + 8].try_into().unwrap());
