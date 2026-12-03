@@ -75,10 +75,11 @@ profit per ms saved = (simulated profit at B - simulated profit at A) / (latency
 
 Buy the faster setup only if profit per ms saved is bigger than cost per ms saved.
 
-Latencies come from this project's own benchmark, never from this page. Changes
-that cost nothing to run (Rust instead of Python, a placement group, pinning a
-CPU core) have a cost per millisecond of zero, so they should sit at the bottom
-of the chart and be tried first.
+Chart 4 takes its network delays from the published figures in
+[aws_setups.csv](aws_setups.csv) (section 2 below) and leaves out the code's own
+time, because chart 3 shows it is tiny by comparison. Changes that cost nothing
+to run (Rust instead of Python, a placement group, pinning a CPU core) have a
+cost per millisecond of zero, so they are worth trying before anything billed.
 
 ## 2. How fast AWS is, from published figures
 

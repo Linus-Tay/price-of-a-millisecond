@@ -142,18 +142,17 @@ value_per_us           = extra_profit_per_month / microseconds_saved
 with a good median and a bad tail loses the races that matter.
 
 **Worked example of step 1, using real prices.** Moving from c7i.large to
-c7i.metal-24xl costs $3,127 - $65 = $3,062 a month extra. If the benchmark showed
-that this saved, say, 10 microseconds at p99, the cost would be about $306 per
-microsecond per month. **The 10 microseconds is a placeholder to show the
-arithmetic. The real figure must come from this project's own benchmark.**
+c7i.metal-24xl costs $3,127 - $65 = $3,062 a month extra. If that saved, say,
+10 microseconds at p99, the cost would be about $306 per microsecond per month.
+**The 10 microseconds is only there to show the arithmetic.** Chart 4 in the
+article applies the same method to real setups, using published network delays.
 
 **Free changes divide by zero cost.** A cluster placement group, CPU pinning,
 avoiding memory allocation in the hot path, or a better data structure cost $0 a
 month in infrastructure. Their cost per microsecond is zero (ignoring the
 engineer's time), so they should always be tried before anything that is billed.
-This is likely to be the surprising, well-supported result of the study: the
-largest and cheapest savings come from how the code and placement are arranged,
-not from the size of the machine.
+This is what chart 4 shows: the largest and cheapest savings come from where
+the machine is placed, not from the size of the machine.
 
 **Three honest limits of the model**
 
